@@ -1,0 +1,13 @@
+{
+  "name": "conversation-prep-reflection-kit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Offline, local-first conversation preparation and reflection notebook",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test",
+    "check": "node --check core.js && node --check app.js && node --check server.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

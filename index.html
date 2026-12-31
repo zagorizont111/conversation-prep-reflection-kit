@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private, local-first conversation preparation and reflection notebook.">
+  <title>Conversation Prep &amp; Reflection Kit</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#editor" data-i18n="skip">Skip to editor</a>
+  <header class="top">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">LOCAL • PRIVATE BY DESIGN</p>
+      <h1 data-i18n="title">Conversation Prep &amp; Reflection Kit</h1>
+      <p class="intro" data-i18n="intro">Make room for what you want to say, before or after a conversation.</p>
+    </div>
+    <div class="language">
+      <label for="language" data-i18n="language">Language</label>
+      <select id="language"><option value="en">English</option><option value="ru">Русский</option></select>
+    </div>
+  </header>
+
+  <aside class="notice" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" data-i18n="privacyTitle">Your notes stay on this device</h2>
+    <p data-i18n="privacy">No account, external network requests or external services. Saved notes are plain text in browser storage, not encrypted. Anyone with access to this browser profile may read them. Export your own backup; clearing browser data may remove notes.</p>
+    <p data-i18n="boundary">A reflection tool, not therapy, diagnosis, medical advice or crisis support. You can leave any prompt blank. If you feel unsafe or need urgent help, contact local emergency services or a trusted person.</p>
+    <p id="storage-warning" class="warning" role="alert" hidden></p>
+  </aside>
+
+  <noscript><p class="notice">JavaScript is required to save notes. Nothing is submitted to a server. / Для сохранения заметок нужен JavaScript. Ничего не отправляется на сервер.</p></noscript>
+  <main class="layout" id="main">
+    <section class="panel editor" id="editor" aria-labelledby="editor-heading" tabindex="-1">
+      <div class="panel-head"><h2 id="editor-heading" data-i18n="newEntry">New note</h2><span id="mode" class="mode"></span></div>
+      <p class="muted" data-i18n="promptHelp">Write only as much as you want. Your draft is not saved until you choose Save.</p>
+      <form id="note-form" novalidate autocomplete="off">
+        <fieldset id="editor-fields" disabled>
+          <div class="field"><label for="note-title" data-i18n="noteTitle">What is this note about? <span>(required)</span></label>
+            <input id="note-title" name="title" type="text" maxlength="120" required autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label for="mood" data-i18n="mood">How do you feel? (optional)</label>
+            <select id="mood" name="mood">
+              <option value="" data-i18n="notSet">Prefer not to say</option>
+              <option value="calm" data-i18n="calm">Calm</option><option value="tense" data-i18n="tense">Tense</option>
+              <option value="tired" data-i18n="tired">Tired</option><option value="uncertain" data-i18n="uncertain">Uncertain</option>
+              <option value="hopeful" data-i18n="hopeful">Hopeful</option><option value="other" data-i18n="other">Other</option>
+            </select></div>
+          <div class="field"><label for="situation" data-i18n="situation">What happened, or what is on your mind?</label>
+            <p class="hint" id="situation-hint" data-i18n="situationHint">One event or topic is enough.</p>
+            <textarea id="situation" name="situation" rows="3" maxlength="1000" spellcheck="false" aria-describedby="situation-hint"></textarea></div>
+          <div class="field"><label for="thoughts" data-i18n="thoughts">What thoughts or feelings are you carrying?</label>
+            <textarea id="thoughts" name="thoughts" rows="4" maxlength="1000" spellcheck="false"></textarea></div>
+          <div class="field"><label for="needs" data-i18n="needs">What do you need, or want someone to understand?</label>
+            <textarea id="needs" name="needs" rows="3" maxlength="1000" spellcheck="false"></textarea></div>
+          <div class="field"><label for="next" data-i18n="next">One small next step or question for the conversation</label>
+            <textarea id="next" name="next" rows="3" maxlength="1000" spellcheck="false"></textarea></div>
+          <p class="hint" data-i18n="bodyHelp">Add a title and at least one reflection field. Mood is always optional.</p>
+          <div class="actions">
+            <button type="submit" class="primary" data-i18n="save">Save note</button>
+            <button type="button" id="cancel" data-i18n="cancel">Clear draft</button>
+          </div>
+        </fieldset>
+      </form>
+      <p class="status" id="editor-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel history" aria-labelledby="notes-heading">
+      <div class="panel-head"><h2 id="notes-heading" data-i18n="notes">Saved notes</h2><span class="count" id="count"></span></div>
+      <p id="empty" class="empty" data-i18n="empty">No notes yet. Start with one thought.</p>
+      <ul class="entries" id="entries"></ul>
+      <div class="backup" aria-labelledby="backup-heading">
+        <h3 id="backup-heading" data-i18n="backup">Backup and control</h3>
+        <p class="hint" data-i18n="backupHint">Export creates an unencrypted JSON file; keep it private. Import merges notes without replacing conflicting IDs.</p>
+        <div class="actions">
+          <button type="button" id="export" data-i18n="export">Export JSON</button>
+          <button type="button" id="import" data-i18n="import">Import JSON</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <button type="button" id="clear" class="danger" data-i18n="clearAll">Delete all notes</button>
+        </div>
+        <p class="status" id="history-status" role="status" aria-live="polite"></p>
+      </div>
+      <section id="share-panel" class="share-panel" hidden aria-labelledby="share-heading">
+        <h3 id="share-heading" data-i18n="shareTitle">Text preview</h3>
+        <p class="hint" data-i18n="shareHint">Review before sharing. Only copy it if you want to; nothing is sent automatically.</p>
+        <label for="share-text" class="visually-hidden" data-i18n="shareTitle">Text preview</label>
+        <textarea id="share-text" rows="8" readonly></textarea>
+        <div class="actions">
+          <button id="copy" type="button" data-i18n="copy">Copy text</button>
+          <button id="close-share" type="button" data-i18n="close">Close preview</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer><p data-i18n="footer">Keep what helps. Leave the rest. No tracking, remote AI, or account.</p></footer>
+</body>
+</html>
