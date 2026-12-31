@@ -50,6 +50,6 @@ The notebook starts empty. No example is inserted into a user's data.
 
 ## Publication status
 
-Local development prototype, version 0.1.0; there is no verified public repository, usage or adoption yet. The independent new code is licensed under MIT (see LICENSE); no commercial product source, design assets or personal data are included. The package is marked private to prevent accidental npm publishing. Do not describe this as an existing widely used open-source project.
+Initial public release 0.1.0; no verified usage or adoption yet. The independent new code is licensed under MIT (see LICENSE); no commercial product source, design assets or personal data are included. The package is marked private to prevent accidental npm publishing. Do not describe this as an existing widely used open-source project.
 
 For Russian documentation see README.ru.md.
